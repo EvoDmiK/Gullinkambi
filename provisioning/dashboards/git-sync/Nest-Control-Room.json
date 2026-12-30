@@ -15996,14 +15996,13 @@
       {
         "kind": "QueryVariable",
         "spec": {
-          "allValue": ".*",
           "allowCustomValue": true,
           "current": {
             "text": "All",
             "value": "$__all"
           },
-          "definition": "label_values(container_last_seen{name!=\"\",image!=\"\"},name)",
-          "description": "NAS와 Mac mini에서 수집한 Docker 컨테이너 목록입니다.",
+          "definition": "query_result(max by (name) (container_last_seen{name!=\"\",image!=\"\"}))",
+          "description": "NAS와 Mac mini에서 선택한 기간의 끝 시점에 떠 있는 Docker 컨테이너 목록입니다. 꺼진 컨테이너는 목록과 패널에서 빠집니다.",
           "hide": "dontHide",
           "includeAll": true,
           "label": "Container",
@@ -16017,13 +16016,13 @@
             "group": "prometheus",
             "kind": "DataQuery",
             "spec": {
-              "query": "label_values(container_last_seen{name!=\"\",image!=\"\"},name)",
+              "query": "query_result(max by (name) (container_last_seen{name!=\"\",image!=\"\"}))",
               "refId": "Prometheus-container-Variable-Query"
             },
             "version": "v0"
           },
-          "refresh": "onDashboardLoad",
-          "regex": "",
+          "refresh": "onTimeRangeChanged",
+          "regex": "/name=\"([^\"]+)\"/",
           "regexApplyTo": "value",
           "skipUrlSync": false,
           "sort": "disabled"
